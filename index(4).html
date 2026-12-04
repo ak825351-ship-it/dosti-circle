@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dosti Circle — Join & Discover</title>
+<style>
+:root{--purple:#642fc2;--purple2:#9060ed;--bg:#f7f5fc;--ink:#20243a;--muted:#667085;--line:#e8e3f2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#4b20a5,#8e5ce9);color:white;padding:18px max(18px,calc((100% - 980px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:850;font-size:22px}.sub{font-size:12px;opacity:.9}
+main{max-width:980px;margin:22px auto;padding:0 14px}.layout{display:grid;grid-template-columns:300px 1fr;gap:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 5px 20px #1c17400a}
+h2{font-size:19px;margin:0 0 12px}p{color:var(--muted);line-height:1.5}
+label{font-size:13px;color:#555e70}input,select{width:100%;padding:12px;border:1px solid #dcd7e8;border-radius:11px;margin:6px 0 12px;font:inherit;background:white}
+button{border:0;border-radius:11px;background:var(--purple);color:white;padding:12px 15px;font:inherit;font-weight:700;cursor:pointer}
+button.alt{background:#f0eaff;color:#5427b2}button:disabled{opacity:.5}
+.tabs{display:flex;gap:8px;margin-bottom:13px}.tabs button{flex:1}.tabs .active{background:var(--purple)}
+.hidden{display:none!important}.note{background:#fff6df;color:#765300;padding:12px;border-radius:12px;font-size:12px;line-height:1.5}
+.user{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #f0edf5}.avatar{width:43px;height:43px;border-radius:50%;background:#eee5ff;color:#5427b2;display:grid;place-items:center;font-weight:800}
+.userinfo{flex:1}.small{font-size:12px;color:var(--muted)}.badge{font-size:11px;color:#16804b}
+.row{display:flex;align-items:center;gap:8px}.row>*{flex:1}
+.interests{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0 13px}.chip{background:#f0eaff;color:#5527b4;border-radius:18px;padding:7px 10px;font-size:12px}
+footer{text-align:center;color:#788092;font-size:12px;padding:18px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}header{padding:16px}}
+</style></head>
+<body>
+<header><div><div class="brand">💬 Dosti Circle</div><div class="sub">Make Friends • Build Connections</div></div><div id="headerUser" class="sub">Welcome</div></header>
+<main>
+<div class="layout">
+<section>
+ <div class="card">
+  <div class="tabs"><button id="joinTab" class="active" onclick="switchAuth('join')">Join</button><button id="loginTab" class="alt" onclick="switchAuth('login')">Login</button></div>
+  <div id="joinForm">
+   <h2>Nayi profile banayein</h2>
+   <label>Naam</label><input id="name" placeholder="Apna naam">
+   <div class="row"><div><label>Umar (18+)</label><input id="age" type="number" min="18" placeholder="18"></div><div><label>Shehar</label><input id="city" placeholder="Jaipur"></div></div>
+   <label>Mobile number</label><input id="phone" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number">
+   <label>Aapki pasand</label><div class="interests"><span class="chip">Music</span><span class="chip">Travel</span><span class="chip">Movies</span><span class="chip">Sports</span><span class="chip">Books</span></div>
+   <button style="width:100%" onclick="registerDemo()">Create demo profile</button>
+  </div>
+  <div id="loginForm" class="hidden">
+   <h2>Welcome back</h2><label>Mobile number</label><input id="loginPhone" inputmode="numeric" maxlength="10" placeholder="Profile wala mobile number">
+   <button style="width:100%" onclick="loginDemo()">Continue in demo</button>
+  </div>
+  <div id="authMsg" class="small" style="margin-top:10px"></div>
+  <div class="note" style="margin-top:12px">Demo only: abhi real OTP/SMS login ya server database connected nahi hai. Yahan asli password, OTP, bank ya UPI details na daalein. Real launch se pehle secure authentication aur privacy setup zaroori hai.</div>
+ </div>
+ <div class="card"><h2>Community safety</h2><p class="small">Dosti Circle 18+ community concept hai. Respectful baat karein. Spam, harassment, fake profiles aur fraud allowed nahi.</p></div>
+</section>
+<section>
+ <div class="card">
+  <h2>Apne jaise naye dost dhoondhein</h2><p>Sample profiles — ye real users nahi hain.</p>
+  <div class="user"><div class="avatar">P</div><div class="userinfo"><b>Priya, 24</b><div class="small">Jaipur • Music, Travel</div><div class="badge">● Sample profile</div></div><button class="alt" onclick="alert('Real chat abhi connected nahi hai.')">View</button></div>
+  <div class="user"><div class="avatar">A</div><div class="userinfo"><b>Aman, 27</b><div class="small">Delhi • Movies, Cricket</div><div class="badge">● Sample profile</div></div><button class="alt" onclick="alert('Real chat abhi connected nahi hai.')">View</button></div>
+  <div class="user"><div class="avatar">N</div><div class="userinfo"><b>Neha, 22</b><div class="small">Jodhpur • Art, Books</div><div class="badge">● Sample profile</div></div><button class="alt" onclick="alert('Real chat abhi connected nahi hai.')">View</button></div>
+ </div>
+ <div class="card"><h2>Referral rewards — coming soon</h2><p>Proposed reward ₹20 per eligible verified referral. Minimum proposed withdrawal ₹100. Reward rules, funding, fraud prevention and payout system must be completed before any cash reward is offered.</p></div>
+</section>
+</div>
+</main>
+<footer>© 2026 Dosti Circle • Demo version • Privacy • Terms</footer>
+<script>
+function switchAuth(which){let join=which==='join';document.getElementById('joinForm').classList.toggle('hidden',!join);document.getElementById('loginForm').classList.toggle('hidden',join);document.getElementById('joinTab').className=join?'':'alt';document.getElementById('loginTab').className=join?'alt':'';document.getElementById('authMsg').textContent=''}
+function registerDemo(){let n=document.getElementById('name').value.trim(),a=+document.getElementById('age').value,c=document.getElementById('city').value.trim(),p=document.getElementById('phone').value.trim();if(!n||a<18||!c||!/^\d{10}$/.test(p)){document.getElementById('authMsg').textContent='Naam, 18+ umar, shehar aur 10 digit mobile number sahi bharein.';return}localStorage.setItem('dc_demo_profile',JSON.stringify({n,a,c,p}));document.getElementById('headerUser').textContent='Hi, '+n;document.getElementById('authMsg').textContent='Demo profile is browser mein save hui. Real account/OTP abhi active nahi.'}
+function loginDemo(){let p=document.getElementById('loginPhone').value.trim(),saved=localStorage.getItem('dc_demo_profile');if(!saved){document.getElementById('authMsg').textContent='Pehle demo profile banayein.';return}let x=JSON.parse(saved);if(x.p!==p){document.getElementById('authMsg').textContent='Is number ki demo profile nahi mili.';return}document.getElementById('headerUser').textContent='Hi, '+x.n;document.getElementById('authMsg').textContent='Demo login successful. Real secure login abhi connected nahi.'}
+</script></body></html>
